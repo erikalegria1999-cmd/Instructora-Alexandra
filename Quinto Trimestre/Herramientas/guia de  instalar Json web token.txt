@@ -1,0 +1,20 @@
+La librería más usada es jsonwebtoken. Abre la terminal en la carpeta raíz de tu proyecto y ejecuta:
+
+npm install jsonwebtoken
+
+Uso básico en Node.js (CommonJS)
+
+const jwt = require('jsonwebtoken')
+
+const claveSecreta = 'mi_clave_super_secreta'
+
+// 1. Firmar / generar un token
+const token = jwt.sign(
+  { id: 1, rol: 'usuario' },
+  claveSecreta,
+  { expiresIn: '1h' }
+);
+
+// 2. Verificar un token
+const payload = jwt.verify(token, claveSecreta)
+console.log(payload)
