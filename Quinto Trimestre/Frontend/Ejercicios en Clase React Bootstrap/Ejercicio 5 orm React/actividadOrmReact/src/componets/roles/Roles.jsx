@@ -9,7 +9,14 @@ export default function RegistrarRoles() {
     const navegar = useNavigate()
 
     async function obtenerRoles() {
-        const res = await fetch("http://127.0.0.1:3020/roles/verRoles")
+        let token = localStorage.getItem("token")
+        const res = await fetch("http://127.0.0.1:3020/roles/verRoles", {
+            method: "GET",
+            headers: {
+                "Content-Type": "application/json",
+                "Authorization": "Bearer " + token
+            }
+        })
         const data = await res.json()
         setRoles(data.respuesta || [])
     }
@@ -19,10 +26,12 @@ export default function RegistrarRoles() {
     }, [])
 
     async function guardarRoles() {
+        let token = localStorage.getItem("token")
         const resultado = await fetch("http://127.0.0.1:3020/roles/registrarRoles", {
             method: "POST",
             headers: {
-                "Content-Type": "application/json"
+                "Content-Type": "application/json",
+                "Authorization": "Bearer " + token
             },
             body: JSON.stringify({ nombre })
         })
@@ -40,10 +49,12 @@ export default function RegistrarRoles() {
     }
 
     async function actualizarRol() {
+        let token = localStorage.getItem("token")
         const resultado = await fetch(`http://127.0.0.1:3020/roles/editarRoles/${idActualizar}`, {
             method: "PUT",
             headers: {
-                "Content-Type": "application/json"
+                "Content-Type": "application/json",
+                "Authorization": "Bearer " + token
             },
             body: JSON.stringify({ nombre: nuevoNombre })
         })
@@ -56,8 +67,13 @@ export default function RegistrarRoles() {
     }
 
     async function eliminarRol(id) {
+        let token = localStorage.getItem("token")
         const resultado = await fetch(`http://127.0.0.1:3020/roles/eliminarRoles/${id}`, {
-            method: "DELETE"
+            method: "DELETE",
+            headers: {
+                "Content-Type": "application/json",
+                "Authorization": "Bearer " + token
+            }
         })
 
         const datos = await resultado.json()

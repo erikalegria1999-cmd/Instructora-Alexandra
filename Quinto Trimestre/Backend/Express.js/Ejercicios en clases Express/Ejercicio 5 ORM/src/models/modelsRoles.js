@@ -15,5 +15,12 @@ const Roles = conexion.define("roles", {
     tableName: "roles",
     timestamps: false
 })
+    Roles.associate = (models) => {
+        Roles.hasMany(models.usuarios, {
+        foreignKey: "id_rol",
+        as: "usuarios"
+        })
+}
+
 
 module.exports = Roles

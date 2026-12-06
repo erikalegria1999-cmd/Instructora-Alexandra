@@ -14,13 +14,27 @@ export default function RegistrarUsuarios() {
     const [idRolEdit, setIdRolEdit] = useState("")
 
     async function obtenerRoles() {
-        const res = await fetch("http://127.0.0.1:3020/roles/verRoles")
+        let token = localStorage.getItem("token")
+        const res = await fetch("http://127.0.0.1:3020/roles/verRoles", {
+            method: "GET",
+            headers: {
+                "Content-Type": "application/json",
+                "Authorization": "Bearer " + token
+            }
+        })
         const data = await res.json()
         setRoles(data.respuesta || [])
     }
 
     async function obtenerUsuarios() {
-        const res = await fetch("http://127.0.0.1:3020/usuario/verUsuarios")
+        let token = localStorage.getItem("token")
+        const res = await fetch("http://127.0.0.1:3020/usuario/verUsuarios", {
+            method: "GET",
+            headers: {
+                "Content-Type": "application/json",
+                "Authorization": "Bearer " + token
+            }
+        })
         const data = await res.json()
         setUsuarios(data.respuesta || [])
     }
@@ -31,10 +45,12 @@ export default function RegistrarUsuarios() {
     }, [])
 
     async function guardarUsuario() {
+        let token = localStorage.getItem("token")
         const resultado = await fetch("http://127.0.0.1:3020/usuario/registrarUsuario", {
             method: "POST",
             headers: {
-                "Content-Type": "application/json"
+                "Content-Type": "application/json",
+                "Authorization": "Bearer " + token
             },
             body: JSON.stringify({
                 nombre: nombre,
@@ -61,10 +77,12 @@ export default function RegistrarUsuarios() {
     }
 
     async function actualizarUsuario() {
+        let token = localStorage.getItem("token")
         const resultado = await fetch(`http://127.0.0.1:3020/usuario/editarUsuario/${idActualizar}`, {
             method: "PUT",
             headers: {
-                "Content-Type": "application/json"
+                "Content-Type": "application/json",
+                "Authorization": "Bearer " + token
             },
             body: JSON.stringify({
                 nombre: nombreEdit,
@@ -83,8 +101,13 @@ export default function RegistrarUsuarios() {
     }
 
     async function eliminarUsuario(id) {
+        let token = localStorage.getItem("token")
         const resultado = await fetch(`http://127.0.0.1:3020/usuario/eliminarUsuario/${id}`, {
-            method: "DELETE"
+            method: "DELETE",
+            headers: {
+                "Content-Type": "application/json",
+                "Authorization": "Bearer " + token
+            }
         })
 
         const datos = await resultado.json()
@@ -95,7 +118,7 @@ export default function RegistrarUsuarios() {
     return (
         <div>
             <h1>Registrar Usuario</h1>
-            
+
             <br />
 
             <label htmlFor="nombre">Nombre</label>
